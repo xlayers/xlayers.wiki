@@ -1,23 +1,16 @@
-# What is xLayers ?
+# What is xLayers?
 
-In application development, especially in web development. We tend to create a graphic prototype to get an idea of what an application would look like before beginning real application. The objective of xLayer is to create a pipeline between the design prototype and the real world application by generating an framework agnostic component.
+In application development, especially in web development. We tend to create a design prototype to get an idea of what a feature would look like before the dev team starts implementing it. The goal of xLayers.app is to enable designers easily share their sketches with developers who can then benefit from the code generation feature of xlayers.app.
 
-# What is xLayers for ?
+# How does xlayers.app work?
 
-xLayer is designed to do the following:
-* Focus on added value rather than writing framework specific code
-* Make framework migrations easier
+The core project features reside inside [src/app/editor/viewer/lib/](https://github.com/xlayers/xlayers/tree/develop/src/app/editor/viewer/lib).
 
-# How do xLayers work ?
-
-Every project critical features reside inside /src/app/editor/viewer/lib.
-
-At the root of the library are several UI components, including public components: SketchDropZone, SketchSettingContainer, SketchEditorContainer, SketchContainer and SketchTreeView.
-Those imported by the editor component to compose the final view page.
+At the root of the library we can find several UI components such as `SketchDropZone`, `SketchSettingContainer`, `SketchEditorContainer`, `SketchContainer` and `SketchTreeView`... These are simple components that compose the final editor UI.
 
 ## Sketch file processing
 
-The SketchContainer component is responsible for listening to the input file emitted by SketchDropZone.
+The `SketchContainer` component is responsible for listening to the input file emitted by `SketchDropZone`.
 
 sketch-dropzone.component.ts
 ```typescript
@@ -99,7 +92,9 @@ sketch.service.ts
   ...
 ```
 
-A Sketch file type is a zip container composed of a recurrent folder structure as:
+## Sketch files anatomy
+
+A Sketch (*.sketch) file an archive file with the following content:
 
 ```
 .
@@ -111,7 +106,7 @@ A Sketch file type is a zip container composed of a recurrent folder structure a
 +-- user.json
 ```
 
-The meta.json file is the entrypoint of the file responsible of describing the sketch project. And referencing all pages files present in the pages folder by their hash at the "pagesAndArtboards" key.
+The `meta.json` file is the entrypoint of the file that describes the sketch project. And referencing all pages files present under the pages folder by their hash in the "pagesAndArtboards" key.
 
 ```json
 {
@@ -126,7 +121,7 @@ The meta.json file is the entrypoint of the file responsible of describing the s
 }
 ```
 
-The page file include a root object defining the page information and a recursive tree of layer describing the disposition and other properties of a form in space hierarchically.
+The page file include a root object defining the page information and a recursive tree of layers providing a bunch of data and properties (position, styles, dimensions...) about the actual design produced by SketchApp.
 
 ```json
 {
@@ -145,22 +140,22 @@ The page file include a root object defining the page information and a recursiv
     "_class": "style",
     ...
   },
-  "layers": {
+  "layers": [{
     "_class": "group",
     ...
-    "layers": {
+    "layers": [{
       ...
-    }
-  }
+    }]
+  }]
   ...
 }
 ```
 
-## Sketch displayer
+## Sketch Viewer
 
-The previously parsed sketch file is then dispatched by the UIState listened to by SketchContainer and TreeView components.
+The previously parsed sketch file is then dispatched by the `UIState` (NGXS instance) and handled to by `SketchContainer` and `TreeView` components.
 
-The SketchContainer and TreeView will use the same layer hierarchy as the sketch file to, on the SketchContainer side the layers will be displayed using form in a canvas and on the TreeView side as a folder structure in the sidebar.
+The `SketchContainer` and `TreeView` will use the same layer hierarchy as the sketch file to render the design in xlayers.app. The `SketchContainer` renders the design as a visual and on the `TreeView` renders the layers hierarchy, on the sidebar.
 
 ```
 .
