@@ -1,10 +1,10 @@
 # Retro-compatibility
 
-All versions of SketchApp files greater than 49 are officially supported. That said, the Xlayers team choose to  focus on providing the best result only for the 2 latest version and make a "best effort" on legacy version for technical reason.
+All versions of SketchApp files greater than 49 are officially supported. That said, the Xlayers team focuses on providing the best results only for the 2 latest versions of SketchApp and we will provide basic support for legacy versions.
 
-Below the version 50, the result can differ slightly from the original sketch. A well a known issue about the 49 version is text missing.
+Below version 50, the results can differ slightly from the original sketch design. A known issue about version 49 is missing text from some designs.
 
-**Tip**: To upgrade your Sketch file to the latest version you just have to re-save it with the newest SketchApp.
+**Tip**: To upgrade your Sketch file to the latest version you just have to open it and save it again with the newest version of SketchApp.
 
 # Compatibility table
 
