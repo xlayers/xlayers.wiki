@@ -8,9 +8,9 @@ Below the version 50, the result can differ slightly from the original sketch. A
 
 # Compatibility table
 
-| Support | Version | Flag    | Quality  |
-| ------- | ------- |:-------:| --------:|
-| Current | 52      | Active  | Best     |
-|         | 51      | Legacy  | Good     |
-| LTS     | 50      | Legacy  | Good     |
-|         | 49      | Legacy  | Medium   |
+| Support | Version | Quality |
+| ------- | ------- |:-------:|
+| Current | 52      | Best    |
+|         | 51      | Good    |
+| LTS     | 50      | Good    |
+|         | 49      | Medium  |
