@@ -4,7 +4,7 @@ All versions of SketchApp files greater than 49 are officially supported. That s
 
 Below the version 50, the result can differ slightly from the original sketch, for example missing text is well a known issue.
 
-**Tip**: To upgrade your Sketch file you just have to re-save it with the newest SketchApp.
+**Tip**: To upgrade your Sketch file to the latest version you just have to re-save it with the newest SketchApp.
 
 # Compatibility table
 
