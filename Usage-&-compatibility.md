@@ -14,4 +14,3 @@ Below the version 50, the result can differ slightly from the original sketch. A
 |         | 51      | Legacy  | Good     |
 | LTS     | 50      | Legacy  | Good     |
 |         | 49      | Legacy  | Medium   |
-|         | > 49    | Dropped | None     |
