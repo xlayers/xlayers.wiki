@@ -1,93 +1,10 @@
+# Style Parsing
 
-## Sketch file processing
+## Sketch file anatomy
 
-The `SketchContainer` component is responsible for listening to the input file emitted by `SketchDropZone`.
+A Sketch file (*.sketch) from version 49 is an archive with the following content:
 
-sketch-dropzone.component.ts
-```typescript
-@Component({
-  ...
-  template: `
-    ...
-      <button color="primary" class="mat-headline" mat-button (click)="openFileBrowser()">BROWSE FILES</button>
-      <sketch-select-demo-files [error]="selectedDemoFileError" (changed)="openSelectedDemoFile($event)"></sketch-select-demo-files>
-    ...
-  `
-  ...
-})
-export class SketchDropzoneComponent implements OnInit, OnChanges {
-  ...
-  @Output() changed: EventEmitter<File> = new EventEmitter();  
-  ...
-  onFileChange(inputEvent: any | File) {
-    let file;
-    if (!inputEvent.target) {
-      file = inputEvent as File;
-    } else {
-      const files = inputEvent.target.files || inputEvent.dataTransfer.files;
-      if (!files.length) {
-        return;
-      }
-      file = files[0];
-    }
-
-    if (file.name.endsWith('.sketch')) {
-      this.changed.emit(file);
-    }
-  }
-}
-```
-
-And then delegate the file to the SketchService for processing.
-
-sketch-container.component.ts
-```typescript
-@Component({
-  ...
-  template: `
-    ...
-      <sketch-dropzone (changed)="onFileSelected($event)"></sketch-dropzone>
-    ...
-  `
-  ...
-})
-export class SketchContainerComponent implements OnInit {
-  constructor(private service: SketchService, private store: Store) {}
-  ...
-  ngOnInit() {
-    this.store.select(UiState.currentPage).subscribe(currentPage => {
-      this.currentPage = currentPage;
-    });
-  }
-  ...
-  async onFileSelected(file: File) {
-    try {
-      this.data = await this.service.process(file);
-      this.store.dispatch(new CurrentFile(this.data));
-    } catch (e) {
-      console.error(e);
-    }
-  }
-  ...
-}
-```
-
-sketch.service.ts
-```typescript
-  ...
-  async process(file: File) {
-    this._data = await this.sketch2Json(file);
-    this.parseColors(this._data.pages);
-    return this._data;
-  }
-  ...
-```
-
-## Sketch files anatomy
-
-A Sketch (*.sketch) file an archive file with the following content:
-
-```
+```text
 .
 +-- pages/
 |   *.json
@@ -142,13 +59,27 @@ The page file include a root object defining the page information and a recursiv
 }
 ```
 
-## Sketch Viewer
+## Style consistency
 
-The previously parsed sketch file is then dispatched by the `UIState` (NGXS instance) and handled to by `SketchContainer` and `TreeView` components.
+The parser is the core component of xLayers which maintain style consistency across all the different components by using a service called "SketchStyleParser" whose job is to convert raw Sketch AST properties to CSS rules using an adaptive strategy to maintain compatibility across Sketch versions from 49 to current.
+Which will serve as a common language to separate the interpretation logic from the viewer and code generator.
 
-The `SketchContainer` and `TreeView` will use the same layer hierarchy as the sketch file to render the design in xlayers.app. The `SketchContainer` renders the design as a visual and on the `TreeView` renders the layers hierarchy, on the sidebar.
+## Property extraction
 
-```
+For this purpose, the parser is designed in 3 levels.
+The first is the visitor who will go through all the layers recursively, move the style scope when we encounter a Rectangle object and then at every layer the visitor will extract infromation and inject them into the AST.
+
+The Group is used to extract layer spacial property such as position and size; the AttributeString parser is mostly used for retrocompatibility with text property and Object is used all other styles such as shadow.
+
+And then these are transform methods which are called by microparsers" to translate Sketch object from the AST to CSS rules.
+
+# Sketch exploitation
+
+## View
+
+To provide user a preview of their component we provide a view that will consume injected information by the parser and re-build the AST with component.
+
+```text
 .
 +-- SketchContainer
 |   +-- TreeViwer
@@ -161,4 +92,4 @@ The `SketchContainer` and `TreeView` will use the same layer hierarchy as the sk
 
 ## Component generation
 
-// TODO
+The Code generation (internaly called codegen) are the consumer .
