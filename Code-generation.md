@@ -71,7 +71,7 @@ The first is the visitor who will go through all the layers recursively, move th
 
 The Group is used to extract layer spacial property such as position and size; the AttributeString parser is mostly used for retrocompatibility with text property and Object is used all other styles such as shadow.
 
-And then these are transform methods which are called by microparsers" to translate Sketch object from the AST to CSS rules.
+And then these are transform methods which are called by parsers to translate Sketch object from the AST to CSS rules.
 
 ```
                        +---------+
