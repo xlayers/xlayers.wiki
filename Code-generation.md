@@ -73,6 +73,28 @@ The Group is used to extract layer spacial property such as position and size; t
 
 And then these are transform methods which are called by microparsers" to translate Sketch object from the AST to CSS rules.
 
+```
+                       +---------+
+                       |         |
++------------+    +----v----+    |
+|            |    |         |    |
+| Sketch AST +----> Visitor +----+
+|            |    |         |
++------------+    +----+----+
+                       |
+                   +---v----+
+                   |        |
+                   | Parser |
+                   |        |
+                   +---+----+
+                       |
+                 +-----v-------+
+                 |             |
+                 | Transformer |
+                 |             |
+                 +-------------+
+```
+
 # Sketch exploitation
 
 ## View
@@ -92,4 +114,20 @@ To provide user a preview of their component we provide a view that will consume
 
 ## Component generation
 
-The Code generation (internaly called codegen) are the consumer .
+The Code generation (internaly called codegen) consume the same way as the view but unlike the view. The codegen will produce code via adapter.
+
+```text
++------------+    +----------------+    +-----------------------+     +------+
+|            |    |                |    |                       |     |      |
+| Sketch AST +----> CodegenService +----> AngularCodegenService +-----> Code |
+|            |    |                |    |                       |     |      |
++------------+    +----------------+    +----------^------------+     +------+
+                                                   |
+                                        +----------+-----------+
+                                        |                      |
+                                        | SharedCodegenService |
+                                        |                      |
+                                        +----------------------+
+```
+
+The "SharedCodegenService" is a common service to every adapter that can generate basic HTML/JSX and CSS. And exposed different basic methods to generate XML balise.
