@@ -1,8 +1,10 @@
 # Style Parsing
 
+At the root of the [src/app/editor/viewer](https://github.com/xlayers/xlayers/tree/develop/src/app/editor/viewer) we can find several UI components of the preview and the core project reside inside [src/app/editor/viewer/lib](https://github.com/xlayers/xlayers/tree/develop/src/app/editor/viewer/lib) which are the style Sketch AST to CSS parser.
+
 ## Sketch file anatomy
 
-A Sketch file (*.sketch) from version 49 is an archive with the following content:
+A Sketch file (*.sketch) from version 49 is an archive with the following minimum content:
 
 ```text
 .
@@ -14,7 +16,7 @@ A Sketch file (*.sketch) from version 49 is an archive with the following conten
 +-- user.json
 ```
 
-The `meta.json` file is the entrypoint of the file that describes the sketch project. And referencing all pages files present under the pages folder by their hash in the "pagesAndArtboards" key.
+The `meta.json` file describes the sketch project and referencing all pages files present under the pages folder by their hash in the "pagesAndArtboards" property.
 
 ```json
 {
