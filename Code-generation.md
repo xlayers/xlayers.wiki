@@ -63,15 +63,15 @@ The page file include a root object defining the page information and a recursiv
 
 ## Style consistency
 
-The parser is the core component of xLayers which maintain style consistency across all the different components by using a service called "SketchStyleParser" whose job is to convert raw Sketch AST properties to CSS rules using an adaptive strategy to maintain compatibility across Sketch versions from 49 to current.
+The parser is the core component of xlayers.app which maintain style consistency across all the different components by using a service called "SketchStyleParser" whose job is to convert raw Sketch AST properties to CSS rules using an adaptive strategy to maintain compatibility across Sketch versions from 49 to current.
 Which will serve as a common language to separate the interpretation logic from the viewer and code generator.
 
 ## Property extraction
 
 For this purpose, the parser is designed in 3 levels.
-The first is the visitor who will go through all the layers recursively, move the style scope when we encounter a Rectangle object and then at every layer the visitor will extract infromation and inject them into the AST.
+The first is the visitor who will go through all the layers recursively, move the style scope when we encounter a Rectangle object and then at every layer the visitor will extract information and inject them into the AST.
 
-The Group is used to extract layer spacial property such as position and size; the AttributeString parser is mostly used for retrocompatibility with text property and Object is used all other styles such as shadow.
+The Group is used to extract layer spacial property such as position and size; the AttributeString parser is mostly used for retro compatibility with text property and Object is used all other styles such as shadow.
 
 And then these are transform methods which are called by parsers to translate Sketch object from the AST to CSS rules.
 
@@ -116,7 +116,7 @@ To provide user a preview of their component we provide a view that will consume
 
 ## Component generation
 
-The Code generation (internaly called codegen) consume the same way as the view but unlike the view. The codegen will produce code via adapter.
+The Code generation (internally called CodeGen) consume the same way as the view but unlike the view. The CodeGen will produce code via adapter.
 
 ```text
 +------------+    +----------------+    +-----------------------+     +------+
