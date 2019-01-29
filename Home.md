@@ -1,9 +1,11 @@
 # What is xLayers?
 
-In application development, especially in web development. We tend to create a design prototype to get an idea of what a feature would look like before the dev team starts implementing it. The goal of xLayers.app is to enable designers easily share their sketches with developers who can then benefit from the code generation feature of xlayers.app.
+In development, particularly in web application or agile project management. We tend to create an evolutive design  in time to get an idea of how it would look like before the dev team starts implementing it in code. The goal of xLayers.app is to help designers to easily integrate and experiment their Sketchs against the real working application without relying on developers every-time by using xlayers.app's code generation feature.
 
 # How does xlayers.app work?
 
-The core project features reside inside [src/app/editor/viewer/lib/](https://github.com/xlayers/xlayers/tree/develop/src/app/editor/viewer/lib).
+xlayers.app have tree separate component:
 
-At the root of the library we can find several UI components such as `SketchDropZone`, `SketchSettingContainer`, `SketchEditorContainer`, `SketchContainer` and `SketchTreeView`... These are simple components that compose the final editor UI.
+- Parser: responsible for the translation of the Sketch file into web readable CSS;
+- Preview: a preview of the real world component using the parser output;
+- CodeGen: consuming the same source as the preview but outputting code.
