@@ -10,6 +10,7 @@ Below version 50, the results can differ slightly from the original sketch desig
 
 | Support | Version | Quality |
 | ------- | ------- |:-------:|
+| Edge    | 53      |         |
 | Current | 52      | Best    |
 |         | 51      | Good    |
 | LTS     | 50      | Good    |
