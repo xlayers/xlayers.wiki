@@ -71,7 +71,7 @@ Which will serve as a common language to separate the interpretation logic from 
 For this purpose, the parser is designed in 3 levels.
 The first is the visitor who will go through all the layers recursively, move the style scope when we encounter a Rectangle object and then at every layer the visitor will extract information and inject them into the AST.
 
-The Group is used to extract layer spacial property such as position and size; the AttributeString parser is mostly used for retro compatibility with text property and Object is used all other styles such as shadow.
+The Group is used to extract layer special property such as position and size; the AttributeString parser is mostly used for retro compatibility with text property and Object is used all other styles such as shadow.
 
 And then these are transform methods which are called by parsers to translate Sketch object from the AST to CSS rules.
 
