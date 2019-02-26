@@ -1,6 +1,6 @@
 # Style Parsing
 
-At the root of the [src/app/editor/viewer](https://github.com/xlayers/xlayers/tree/develop/src/app/editor/viewer) we can find several UI components of the preview and the core project reside inside [src/app/editor/viewer/lib](https://github.com/xlayers/xlayers/tree/develop/src/app/editor/viewer/lib) which are the style Sketch AST to CSS parser.
+At the root of the [src/app/editor/viewer](https://github.com/xlayers/xlayers/tree/develop/packages/xlayers/src/app/editor/viewer) we can find several UI components of the preview and the core project reside inside [src/app/editor/viewer/lib](https://github.com/xlayers/xlayers/tree/develop/packages/xlayers/src/app/editor/viewer/lib) which are the style Sketch AST to CSS parser.
 
 ## Sketch file anatomy
 
