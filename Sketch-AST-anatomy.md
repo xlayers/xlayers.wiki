@@ -69,30 +69,27 @@ In SketchApp context every element are "shape/solid/form". Every "curvePoint" wi
 
 ## Curve
 
-The curve is based on Bezier Curves which contain 4 points:
+The curve is based on Bezier Curves which are described by curveFrom and curveTo.
+hasCurveFrom is used to know if the current line segment contain a precedent curve definition.
+And hasCurveTo to describe if the next point definition is part of the current curve.
 
 ```javascript
 {
   // ...
-  "points": [{
-    "_class": "curvePoint",
-    "cornerRadius": 0,
-    "curveFrom": "{0.77614237490000004, 1}",
-    "curveMode": 2,
-    "curveTo": "{0.22385762510000001, 1}",
-    "hasCurveFrom": true,
-    "hasCurveTo": true,
-    "point": "{0.5, 1}"
-  }, {
-    "_class": "curvePoint",
-    "cornerRadius": 0,
-    "curveFrom": "{0.77614237490000004, 1}",
-    "curveMode": 2,
-    "curveTo": "{0.22385762510000001, 1}",
-    "hasCurveFrom": true,
-    "hasCurveTo": true,
-    "point": "{0.5, 1}"
-  }]
+  "points": [
+    // ...
+    {
+      "_class": "curvePoint",
+      "cornerRadius": "Number",
+      "curveFrom": "{Number, Number}",
+      "curveMode": "Number",
+      "curveTo": "{Number, Number}",
+      "hasCurveFrom": "Boolean",
+      "hasCurveTo": "Boolean",
+      "point": "{Number, Number}"
+    },
+    // ...
+  ]
   // ...
 }
 ```
