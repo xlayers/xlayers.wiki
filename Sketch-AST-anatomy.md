@@ -63,15 +63,7 @@ The page file include a root object defining the page information and a recursiv
 
 # Solid Parsing
 
-**TODO(shikanime): Doc work in progress**
-
-In SketchApp context every element are "shape/solid/form". Every "curvePoint" will have the coordinate of a point as "{x, y}" and parameters about the curve.
-
-## Curve
-
-The curve is based on Bezier Curves which are described by curveFrom and curveTo.
-hasCurveFrom is used to know if the current line segment contain a precedent curve definition.
-And hasCurveTo to describe if the next point definition is part of the current curve.
+In the context of SketchApp, all elements are shape/solid/form or based on how you name it, which contain a set of  points describing each point position and curve parameters that will be described later.
 
 ```javascript
 {
@@ -80,13 +72,34 @@ And hasCurveTo to describe if the next point definition is part of the current c
     // ...
     {
       "_class": "curvePoint",
-      "cornerRadius": "Number",
+      // ...
+      "point": "{Number, Number}"
+    },
+    // ...
+  ]
+  // ...
+}
+```
+
+Each `cuvePoint` have at least the coordinate of the current point represented as `{x, y}` in the point field. Every point will be linked sequentially by these point in order they are declared in the points array.
+
+## Curve
+
+In some cases, the current point can be the beginning; the end of a Bezier curve or between several curves (polybezier).
+To know if the point is part of the a curve we have the fields `hasCurve(From|To)` which are simple Boolean.
+And the fields `curve(From|To)` applying the respective transform on the control points of the curve.
+
+```javascript
+{
+  // ...
+  "points": [
+    // ...
+    {
+      "_class": "curvePoint",
       "curveFrom": "{Number, Number}",
       "curveMode": "Number",
-      "curveTo": "{Number, Number}",
-      "hasCurveFrom": "Boolean",
-      "hasCurveTo": "Boolean",
-      "point": "{Number, Number}"
+      "curveTo": "{Number, Number}"
+     // ...
     },
     // ...
   ]
