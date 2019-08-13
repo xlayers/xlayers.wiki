@@ -10,8 +10,8 @@ Below version 50, the results can differ slightly from the original sketch desig
 
 | Support | Version | Quality |
 | ------- | ------- |:-------:|
-| Edge    | 53      | Good    |
-| Current | 52      | Best    |
-|         | 51      | Good    |
-| LTS     | 50      | Good    |
-|         | 49      | Medium  |
+| Current | 53      | Best    |
+| LTS     | 52      | Good    |
+|         | 51      | Droped  |
+|         | 50      | Droped  |
+|         | 49      | Droped  |
