@@ -10,6 +10,9 @@ Below version 50, the results can differ slightly from the original sketch desig
 
 | Support | Version | Quality |
 | ------- | ------- |:-------:|
+|         | 56      | Unknown |
+|         | 55      | Unknown |
+|         | 54      | Unknown |
 | Current | 53      | Best    |
 | LTS     | 52      | Good    |
 |         | 51      | Droped  |
