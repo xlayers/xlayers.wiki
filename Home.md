@@ -21,4 +21,8 @@ Currently xLayers generates code for following frameworks:
 - [LitElement](https://lit-element.polymer-project.org/)
 - [Xamarin.Forms](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/)
 
-We also have an open issue to [add svelte code generation support](https://github.com/xlayers/xlayers/issues/89) which you may be willing to contribute :)
+We also have some open issues to add new framework support, which you may be willing to contribute :) :
+- [add svelte code generation support](https://github.com/xlayers/xlayers/issues/89) 
+- [add flutter code generation support](https://github.com/xlayers/xlayers/issues/244)
+- [add Angular Element support](https://github.com/xlayers/xlayers/issues/244)
+
