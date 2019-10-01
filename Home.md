@@ -9,3 +9,16 @@ xlayers.app have tree separate component:
 - Parser: responsible for the translation of the Sketch file into web readable CSS;
 - Preview: a preview of the real world component using the parser output;
 - CodeGen: consuming the same source as the preview but outputting code.
+
+# For which frameworks xLayers generate code?
+
+Currently xLayers generates code for following frameworks:
+- [Angular](https://angular.io)
+- [Vue](https://vuejs.org)
+- [React](https://reactjs.org)
+- [Web Components](https://www.webcomponents.org/introduction)
+- [Stencil](https://stenciljs.com/)
+- [LitElement](https://lit-element.polymer-project.org/)
+- [Xamarin.Forms](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/)
+
+We also have an open issue to [add svelte code generation support](https://github.com/xlayers/xlayers/issues/89) which you may be willing to contribute :)
