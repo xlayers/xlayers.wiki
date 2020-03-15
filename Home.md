@@ -4,7 +4,7 @@ In development, particularly in web application or agile project management. We 
 
 # How does xlayers.app work?
 
-xlayers.app have tree separate component:
+xlayers.app have three separate components:
 
 - Parser: responsible for the translation of the Sketch file into web readable CSS;
 - Preview: a preview of the real world component using the parser output;
