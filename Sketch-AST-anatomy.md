@@ -1,10 +1,10 @@
 # Style Parsing
 
-At the root of the [src/app/editor/viewer](https://github.com/xlayers/xlayers/tree/develop/packages/xlayers/src/app/editor/viewer) we can find several UI components of the preview and the core project reside inside [src/app/editor/viewer/lib](https://github.com/xlayers/xlayers/tree/develop/packages/xlayers/src/app/editor/viewer/lib) which are reside different type of Sketch AST parser and optimiser.
+At the root of the [/apps/xlayers/src/app/editor/preview/viewer](https://github.com/xlayers/xlayers/tree/main/apps/xlayers/src/app/editor/preview/viewer) we can find several UI components of the preview and the core project reside inside [/libs](https://github.com/xlayers/xlayers/tree/main/libs) which are located different types of Sketch AST parsers and optimisers.
 
 ## Sketch file anatomy
 
-A Sketch file (*.sketch) from version 49 is an archive with the following minimum content:
+A Sketch file (*.sketch) is a compressed archive with the following content:
 
 ```text
 .
@@ -16,14 +16,52 @@ A Sketch file (*.sketch) from version 49 is an archive with the following minimu
 +-- user.json
 ```
 
-The `meta.json` file describes the sketch project and referencing all pages files present under the pages folder by their hash in the "pagesAndArtboards" property.
+The `meta.json` file describes the sketch project: 
+
+```javascript
+{
+  "commit" : "ebe35af5ba78090fd351ed427ecaafac003e0331",
+  "pagesAndArtboards" : {
+    "DF58F6C1-4219-4E6B-86D1-3F805B49AD2E" : {
+      "name" : "Page 1",
+      "artboards" : {
+
+      }
+    }
+  },
+  "version" : 121,
+  "fonts" : [
+    "Roboto-Regular",
+    "Roboto-Medium"
+  ],
+  "compatibilityVersion" : 99,
+  "app" : "com.bohemiancoding.sketch3",
+  "autosaved" : 0,
+  "variant" : "NONAPPSTORE",
+  "created" : {
+    "commit" : "ebe35af5ba78090fd351ed427ecaafac003e0331",
+    "appVersion" : "59.1",
+    "build" : 86144,
+    "app" : "com.bohemiancoding.sketch3",
+    "compatibilityVersion" : 99,
+    "version" : 121,
+    "variant" : "NONAPPSTORE"
+  },
+  "saveHistory" : [
+    "NONAPPSTORE.86144"
+  ],
+  "appVersion" : "59.1",
+  "build" : 86144
+}
+```
+This file also references all pages by their hash under the "pagesAndArtboards" property:
 
 ```javascript
 {
   // ...
   "pagesAndArtboards": {
-    "*": {
-      "name": "String",
+    "<hash>": {
+      "name": "<string>",
       "artboards": {}
     }
   },
@@ -31,7 +69,7 @@ The `meta.json` file describes the sketch project and referencing all pages file
 }
 ```
 
-The page file include a root object defining the page information and a recursive tree of layers providing a bunch of data and properties (position, styles, dimensions...) about the actual design produced by SketchApp.
+The page file include a root object defining the page information and a recursive tree of layers providing data and properties (position, styles, dimensions...) about the actual design produced by SketchApp:
 
 ```javascript
 {
@@ -63,7 +101,7 @@ The page file include a root object defining the page information and a recursiv
 
 # Solid Parsing
 
-In the context of SketchApp, all elements are shape/solid/form or based on how you name it, which contain a set of  points describing each point position and curve parameters that will be described later.
+In SketchApp, all elements are of type `shape` which contains a set of points describing each point position and curve parameters that will be described later.
 
 ```javascript
 {
